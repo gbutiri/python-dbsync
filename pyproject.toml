@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "python-dbsync"
 version = "0.3.0"
-description = "Selective Dropbox folder sync for Linux and Windows: one Dropbox folder to one local folder, with git underneath, rev-checked uploads that never overwrite a newer file, kept conflicts, a mass-delete guard, a daemon and a tray icon"
+description = "Selective Dropbox folder sync for Linux and Windows: the folders you choose, one per running copy, with git underneath, rev-checked uploads that never overwrite a newer file, kept conflicts, a mass-delete guard, a daemon and a tray icon"
 readme = "README.md"
 license = {text = "Proprietary"}
 requires-python = ">=3.11"

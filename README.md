@@ -1,8 +1,8 @@
 # python-dbsync
 
-**Selective Dropbox sync for one folder, with git underneath.**
+**Selective Dropbox sync for the folders you choose, with git underneath.**
 
-dbsync keeps exactly one Dropbox folder and one local folder in step, on Linux and on Windows. It uses the Dropbox API, not the Dropbox desktop client. It never downloads your whole Dropbox, never touches the official client's folder, and never overwrites a newer file without telling you. Every change on either side becomes a git commit, so nothing is lost and every conflict can be resolved with ordinary git.
+dbsync keeps the Dropbox folders you choose in step with local folders, on Linux and on Windows: one folder per running copy, and as many copies as you need. It uses the Dropbox API, not the Dropbox desktop client. It never downloads your whole Dropbox, never touches the official client's folder, and never overwrites a newer file without telling you. Every change on either side becomes a git commit, so nothing is lost and every conflict can be resolved with ordinary git.
 
 It was built for machines that need a few folders from Dropbox and not the rest: a laptop with a small disk, a Chromebook, an AI agent's working folder that has to follow it from machine to machine. The official client starts by downloading everything (on the author's machine that was 1.6 TB), and its "selective sync" ignore flag deletes folders from the server when it is set the wrong way. dbsync was written so that neither can happen.
 
@@ -15,7 +15,7 @@ dbsync daemon      # watches both sides and syncs, or run it as a service
 
 ## What It Does
 
-- **One folder, chosen explicitly.** You name one Dropbox path (at least two levels deep, such as `/Projects/notes`) and one local folder. `/`, an empty path or a single top-level folder is refused. Every API call is checked to stay inside the configured path.
+- **Folders chosen explicitly.** For each copy you name one Dropbox path (at least two levels deep, such as `/Projects/notes`) and one local folder. `/`, an empty path or a single top-level folder is refused. Every API call is checked to stay inside the configured path.
 - **Both directions, near real time.** Dropbox's longpoll tells dbsync when something changed remotely; a local scan every few seconds finds local changes. A change that has settled is pushed right away.
 - **Never overwrites blind.** Every upload carries the last Dropbox revision dbsync saw. If the file changed on Dropbox since then, Dropbox refuses the upload, dbsync pulls the newer version and merges it instead.
 - **Git underneath.** The local folder is a git repository. Remote changes land on a `dropbox` branch and are merged into `main`. A real conflict stops with both sides kept, the merge left in progress, and the tray showing "conflict", for you to resolve with `git add` and `git commit`.
@@ -24,7 +24,7 @@ dbsync daemon      # watches both sides and syncs, or run it as a service
 - **Growing files behave.** A log or a chat transcript that gets a line every second is uploaded at most every 10 minutes, and when it grew while uploading, the local side wins the conflicting lines.
 - **Start-up files can be locked** (`protect`). A change made only in Dropbox to a listed file is kept aside, reported, and not applied. For an AI agent's instructions, a config, anything that should only change on the machine itself.
 - **One-way mode** (`push_only`). Local to Dropbox only, for files that only this machine writes, such as live chat transcripts.
-- **Several folders, one service each**, through one environment variable.
+- **Several folders, one service each**, through one environment variable (see [Several Folders](#several-folders)).
 - **A daemon, a tray icon and phone alerts.** A systemd user service (Linux) or a Task Scheduler task (Windows), a tray icon with the state and a menu, and an optional push to your phone on conflict or error.
 - **No secrets in the code or the output.** Credentials live in a `.env` file you name. `dbsync auth` writes them without ever printing them.
 
@@ -215,7 +215,7 @@ The whole folder goes one way, local to Dropbox, for files only this machine wri
 
 ## Several Folders
 
-One running copy syncs one folder. For more, run one copy per folder, each with its own config and its own data folder:
+Each running copy syncs one folder. For more folders, run one copy per folder, each with its own config and its own data folder:
 
 ```bash
 cp config/systemd/dbsync@.service ~/.config/systemd/user/
