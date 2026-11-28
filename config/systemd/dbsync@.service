@@ -1,0 +1,20 @@
+# One more dbsync copy per config, e.g. dbsync@notes.service reads ~/.config/dbsync/notes.toml
+# and keeps its state, log, status and socket in ~/.local/share/dbsync-notes.
+# Copy to ~/.config/systemd/user/ ; fix ExecStart if `which dbsync` is elsewhere; then
+#   systemctl --user daemon-reload && systemctl --user enable --now dbsync@notes
+[Unit]
+Description=dbsync copy %i (selective Dropbox folder sync)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+Environment=DBSYNC_DATA_DIR=%h/.local/share/dbsync-%i
+ExecStart=%h/.local/bin/dbsync --config %h/.config/dbsync/%i.toml daemon
+Restart=on-failure
+RestartSec=15
+Nice=10
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

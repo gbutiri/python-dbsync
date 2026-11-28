@@ -1,0 +1,23 @@
+# dbsync config (exactly one folder for now): copy to the config path, then replace every
+# CHANGE-ME in [[folder]] with your own folder. dbsync refuses to run until you do.
+[settings]
+secrets_file = "~/.config/secrets/api.env"   # .env with DROPBOX_APP_KEY, DROPBOX_APP_SECRET, DROPBOX_REFRESH_TOKEN
+longpoll_timeout = 240      # seconds (30-480)
+fallback_poll = 30          # seconds, used when longpoll fails / retry delay when offline
+extra_ignore = []           # extra patterns; ".env" files are never ignored
+propagate_local_deletes = true   # local delete/rename -> rev-checked remote delete/move
+max_deletes = 20            # more local deletions than this in one sync -> refused (error)
+auto_push = true            # daemon uploads local changes automatically
+local_scan = 10             # seconds between local change scans in the daemon
+settle_seconds = 30         # file modified < this many s ago is "hot" (still being written)
+hot_upload_interval = 600   # hot files upload at most once per this many s (e.g. logs)
+ntfy_alerts = false         # phone push on conflict/error, rate-limited (needs ntfy_script)
+ntfy_script = ""            # e.g. "~/bin/notify.sh"
+local_wins = ["logs/**"]    # after a push, conflicts in these paths keep the local side
+push_only = false           # true: one way, local -> Dropbox; Dropbox-side edits/deletes never reach the local folder
+
+[[folder]]
+id = "CHANGE-ME"                     # short name: state file, lock and log use it
+remote = "/CHANGE-ME/your-folder"    # explicit Dropbox path, at least two levels deep; must exist
+local = "~/CHANGE-ME/your-folder"    # outside the official Dropbox client's folder
+protect = []                         # e.g. ["CLAUDE.md", "NOTES.md"]: a Dropbox-only change to these is kept aside, not applied

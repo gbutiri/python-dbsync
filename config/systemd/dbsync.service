@@ -1,0 +1,19 @@
+# dbsync daemon as a systemd USER service.
+# Copy to ~/.config/systemd/user/dbsync.service. If `which dbsync` is not ~/.local/bin/dbsync
+# (a venv or pipx), change ExecStart to that path. Then:
+#   systemctl --user daemon-reload && systemctl --user enable --now dbsync
+[Unit]
+Description=dbsync daemon (selective Dropbox folder sync)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/dbsync daemon
+Restart=on-failure
+RestartSec=15
+Nice=10
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target
