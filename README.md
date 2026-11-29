@@ -282,17 +282,15 @@ The suite uses a fake Dropbox API (`tests/fake_api.py`) and real git, with no ne
 
 ## Status
 
+v0.3.1: the license is now MIT (free for everyone, commercial use included). No code change.
+
 v0.3.0: first public release. `protect` for start-up files; `push_only`; several copies per user (`DBSYNC_DATA_DIR`, `dbsync@.service`); automatic packing for growing files; `dbsync auth`; the tray finds its icons in an installed package. Fixed: in `push_only`, a file added only in Dropbox was deleted from Dropbox on the next push.
 
 Earlier, unpublished: the Windows version (Task Scheduler, pystray tray, toasts, a token-checked local control port); anchored ignore paths such as `data/cache/`; `init` refusing to run without your own config; the daemon surviving `pythonw` with no console; the first versions with the daemon, tray, safe deletes and renames, rev-checked uploads and the git merge flow.
 
 ## License
 
-[Proprietary](LICENSE). Source-available, not open source.
-
-**Free for:** personal use, development, testing, research, academic work, non-commercial projects. Study it, fork it, learn from it.
-
-**Requires a commercial license for:** hosted services, revenue-generating products, organizational or business use. Contact george@iseestudios.com.
+[MIT](LICENSE). Free for everyone, commercial use included.
 
 ## Author
 
